@@ -1,0 +1,54 @@
+<!DOCTYPE html><html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <title>Web Đăng Phim</title>
+  <style>
+    body { font-family: Arial, sans-serif; background:#111; color:#eee; margin:0 }
+    header { background:#000; padding:15px; text-align:center }
+    main { padding:20px }
+    .movie-form, .movie-list { margin-bottom:30px }
+    input, textarea, button { width:100%; padding:10px; margin:8px 0 }
+    button { background:#e50914; color:#fff; border:none; cursor:pointer }
+    .movie { background:#1c1c1c; padding:15px; margin-bottom:15px; border-radius:6px }
+    iframe { width:100%; height:300px }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🎬 Website Đăng Phim</h1>
+  </header>  <main>
+    <section class="movie-form">
+      <h2>Đăng phim mới</h2>
+      <input id="title" placeholder="Tên phim" />
+      <textarea id="desc" placeholder="Mô tả phim"></textarea>
+      <input id="link" placeholder="Link video (YouTube, Google Drive embed...)" />
+      <button onclick="addMovie()">Đăng phim</button>
+    </section><section class="movie-list" id="movies">
+  <h2>Danh sách phim</h2>
+</section>
+
+  </main>  <script>
+    function addMovie() {
+      const title = document.getElementById('title').value;
+      const desc = document.getElementById('desc').value;
+      const link = document.getElementById('link').value;
+
+      if (!title || !link) {
+        alert('Vui lòng nhập tên phim và link video');
+        return;
+      }
+
+      const movieDiv = document.createElement('div');
+      movieDiv.className = 'movie';
+      movieDiv.innerHTML = `
+        <h3>${title}</h3>
+        <p>${desc}</p>
+        <iframe src="${link}" frameborder="0" allowfullscreen></iframe>
+      `;
+
+      document.getElementById('movies').appendChild(movieDiv);
+
+      document.getElementById('title').value = '';
+      document.getElementById('desc').value = '';
+      document.getElementById('link').value = '';
+    }
